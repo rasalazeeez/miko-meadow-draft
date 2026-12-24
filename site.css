@@ -56,6 +56,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tint .card{background:var(--bg)}
 .card p{margin:0;color:var(--soft);font-size:15.5px}
 .card .more{margin-top:auto;padding-top:8px;font-weight:600;font-size:15px}
+.card .cardicon{color:var(--rust)}
+.card .cardicon svg{width:24px;height:24px}
+.card h3{margin:0;font-size:clamp(19px,1.7vw,22px)}
 .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .small{font-size:14px;color:var(--soft)}
 .kicker{font-size:15px;color:var(--rust);font-weight:600;margin-bottom:10px}
