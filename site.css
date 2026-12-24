@@ -210,13 +210,15 @@ legend{font-size:14.5px;font-weight:600;margin-bottom:8px;padding:0}
 @media (prefers-reduced-motion:reduce){.miko{transform:none!important}.miko .puppet{opacity:0!important}.miko .point{opacity:1!important}.miko.noart .ph{display:grid}}
 
 /* AI Marketing: one project, plain learnings */
-.facts{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:0;border-top:1px solid var(--line);margin:0}
-.facts dt,.facts dd{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
-.facts dt{font-weight:600;font-size:14.5px;color:var(--soft)}
-@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}.facts dt{border:0;padding-bottom:0}}
+.infogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:14px;margin-top:2px}
+.infogrid .ic{display:flex;flex-direction:column;gap:9px;padding:16px 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.infogrid .ic svg{width:22px;height:22px;color:var(--rust)}
+.infogrid .ic b{font:600 12.5px var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--gold)}
+.infogrid .ic span{font-size:14.5px;line-height:1.45;color:var(--ink)}
 .learn{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .learn li{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:start}
 .learn h3{margin:0;font-size:clamp(24px,2.4vw,30px)}
+.learn li .coverimg{grid-column:1/-1;margin:6px 0 2px}
 .learn .tf{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:6px 24px;margin-top:6px}
 .learn .tf p{margin:0;font-size:15.5px;color:var(--soft)}
 .learn .tf b{display:block;color:var(--ink);font-size:13.5px}
