@@ -53,7 +53,7 @@
 <li><b>Claims</b><p>No part of the system states a measurement it did not make.</p></li>
 </ol></div>
 </div>
-<div class="li-embed"><div class="li-embed-frame"><video autoplay muted loop playsinline controls preload="metadata" poster="meadow-room-system-decides-poster.jpg"><source src="meadow-room-system-decides.mp4" type="video/mp4"></video></div><p class="small">“The system runs. I decide.” · <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7536802600336285697" target="_blank" rel="noopener">Originally posted on LinkedIn</a></p></div>
+<div class="li-embed"><div class="li-embed-frame"><video id="sysVideo" autoplay muted loop playsinline controls preload="metadata" poster="meadow-room-system-decides-poster.jpg"><source src="meadow-room-system-decides.mp4" type="video/mp4"></video></div><p class="small">“The system runs. I decide.” · <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7536802600336285697" target="_blank" rel="noopener">Originally posted on LinkedIn</a></p></div>
 </div></section>
 
 <section class="sec"><div class="wrap two">
@@ -117,5 +117,5 @@
 <p class="out" role="status"></p>
 </form></div></dialog>
 <script src="site.js"></script>
-</body>
+<script>if(matchMedia("(prefers-reduced-motion: reduce)").matches){const v=document.getElementById("sysVideo");if(v){v.removeAttribute("autoplay");v.pause()}}</script></body>
 </html>
