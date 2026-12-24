@@ -131,7 +131,7 @@ a.card .more{color:var(--rust)}
 .quote+.small{margin-top:10px}
 
 /* LinkedIn embed */
-.li-embed{max-width:504px;margin:24px 0 2px}
+.li-embed{max-width:504px;margin:40px auto 2px}
 .li-embed-frame{position:relative;width:100%;aspect-ratio:504/539;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
 .li-embed-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .li-embed p.small{text-align:center;margin-top:10px}
