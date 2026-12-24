@@ -119,10 +119,10 @@ button{font:inherit;color:inherit}
 <div id="labels"></div>
 
 <style>
-.trail{position:fixed;right:max(2.4vw,10px);padding:10px 0 10px 6px;border-radius:14px;background:linear-gradient(90deg,transparent,rgba(31,42,36,.28));top:50%;transform:translateY(-50%);z-index:20;height:min(46vh,380px);width:auto;display:flex;flex-direction:column-reverse;justify-content:space-between;align-items:flex-end}
+.trail{position:fixed;right:max(2.4vw,10px);padding:10px 0 10px 6px;border-radius:14px;background:linear-gradient(90deg,transparent,rgba(31,42,36,.62));top:50%;transform:translateY(-50%);z-index:20;height:min(46vh,380px);width:auto;display:flex;flex-direction:column-reverse;justify-content:space-between;align-items:flex-end}
 .trail::before{content:"";position:absolute;right:15px;top:8px;bottom:8px;width:1px;background:rgba(242,232,213,.28)}
 .trail i.me{position:absolute;right:12px;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);bottom:0;transition:none}
-.trail button{position:relative;background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:32px;padding:0 6px 0 10px;color:rgba(242,232,213,.72);font-size:13px;white-space:nowrap;text-shadow:0 1px 10px rgba(20,26,22,.6)}
+.trail button{position:relative;background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:32px;padding:0 6px 0 10px;color:rgba(242,232,213,.94);font-size:13.5px;white-space:nowrap;text-shadow:0 1px 10px rgba(20,26,22,.6)}
 .trail button::after{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(242,232,213,.75);background:rgba(31,42,36,.5);flex:none}
 .trail button:hover{color:var(--cream)}
 .trail button[aria-current=true]{color:var(--cream);font-weight:600}
@@ -146,7 +146,7 @@ button{font:inherit;color:inherit}
 <div id="toast" role="status" aria-live="polite"></div>
 
 <style>
-.sheet{position:fixed;inset:0;z-index:40;display:none;overflow:auto;background:linear-gradient(180deg,rgba(31,42,36,.94),rgba(31,42,36,.98));padding:clamp(28px,6vw,80px) max(6vw,20px)}
+.sheet{position:fixed;inset:0;z-index:40;display:none;overflow:auto;background:linear-gradient(180deg,#1F2A24,#18211C);padding:clamp(28px,6vw,80px) max(6vw,20px)}
 .sheet.open,body.flat #plain{display:block}
 body.flat #plain{position:relative;min-height:100vh;background:none}
 body.flat #scene,body.flat .trail,body.flat #labels,body.flat #track,body.flat #skip,body.flat #sound{display:none}
