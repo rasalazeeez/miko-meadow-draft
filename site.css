@@ -71,6 +71,17 @@ button,input,select,textarea{font:inherit;color:inherit}
 .bot .avatar svg{width:25px;height:25px}
 .bot b{font-size:13.5px;line-height:1.25}
 .bot span{font-size:12px;color:var(--soft);font-style:italic}
+.cycle{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:6px;margin-top:8px}
+.cycle .step{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;width:150px;padding:6px 4px}
+.cycle .step .avatar{width:50px;height:50px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--rust);flex-shrink:0}
+.cycle .step .avatar svg{width:23px;height:23px}
+.cycle .step .role{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.cycle .step b{font-size:14.5px}
+.cycle .step p{margin:0;font-size:13px;color:var(--soft);line-height:1.4}
+.cycle .arrow{color:var(--line);font-size:20px;flex:0 0 auto;padding-top:17px}
+.loopback{text-align:center;margin:20px 0 0;font-size:13.5px;color:var(--soft)}
+.loopback svg{width:16px;height:16px;vertical-align:-3px;margin-right:6px;color:var(--rust)}
+@media(max-width:820px){.cycle{flex-direction:column}.cycle .arrow{transform:rotate(90deg);padding:0}.cycle .step{width:220px}}
 .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .small{font-size:14px;color:var(--soft)}
 .kicker{font-size:15px;color:var(--rust);font-weight:600;margin-bottom:10px}
