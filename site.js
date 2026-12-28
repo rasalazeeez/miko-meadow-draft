@@ -72,27 +72,45 @@ if (ft && miko) {
    inline SVG <image> gets a new href. The special key "share_image"
    updates both the og:image and twitter:image meta tags at once. */
 (() => {
+  /* Pages under case-studies/ (case-study-01.html, case-study-02.html, and
+     every CMS-generated case study) live one directory below the rest of
+     the site, but their CMS-stored content (hero banners, the shared
+     footer rig images, etc.) still carries plain site-root-relative
+     paths like "assets/...", same as on every other page. Rather than
+     migrating every stored JSON value, resolve such a path at render
+     time against how deep the current page actually sits. */
+  const nestedUnderCaseStudies = /\/case-studies\/[^/]+$/.test(location.pathname);
+  const assetPrefix = nestedUnderCaseStudies ? '../' : '';
+  const resolveAsset = v => {
+    if (!assetPrefix || typeof v !== 'string') return v;
+    if (/^([a-zA-Z][a-zA-Z0-9+.-]*:|\/\/|\/|\.\.\/)/.test(v)) return v; // absolute, scheme, or already relative-up
+    return assetPrefix + v;
+  };
   const setCmsValue = (id, value) => {
     const el = document.getElementById(id);
     if (!el) return;
     const tag = el.tagName;
-    if (tag === 'IMG') el.src = value;
-    else if (tag === 'VIDEO') el.poster = value;
-    else if (tag === 'META') el.setAttribute('content', value);
-    else if (tag === 'image' || tag === 'IMAGE') el.setAttribute('href', value);
+    if (tag === 'IMG') el.src = resolveAsset(value);
+    else if (tag === 'VIDEO') el.poster = resolveAsset(value);
+    else if (tag === 'META') el.setAttribute('content', value); // most meta fields are plain text; see share_image below for the image ones
+    else if (tag === 'image' || tag === 'IMAGE') el.setAttribute('href', resolveAsset(value));
     else el.textContent = value;
   };
   const applyCmsData = d => {
     if (!d) return;
     Object.keys(d).forEach(k => {
-      if (k === 'share_image') { setCmsValue('ogImage', d[k]); setCmsValue('twitterImage', d[k]); return; }
+      if (k === 'share_image') {
+        const v = resolveAsset(d[k]);
+        setCmsValue('ogImage', v); setCmsValue('twitterImage', v);
+        return;
+      }
       setCmsValue(k, d[k]);
     });
   };
   let stem = location.pathname.split('/').pop().replace(/\.html$/, '');
   if (!stem) stem = 'index';
-  fetch('content/site.json').then(r => r.ok ? r.json() : null).then(applyCmsData).catch(() => {});
-  const pageDataPromise = fetch(`content/${stem}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
+  fetch(`${assetPrefix}content/site.json`).then(r => r.ok ? r.json() : null).then(applyCmsData).catch(() => {});
+  const pageDataPromise = fetch(`${assetPrefix}content/${stem}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
   pageDataPromise.then(applyCmsData);
 
   /* New-style case studies (created from the CMS, one JSON file per page
@@ -102,7 +120,7 @@ if (ft && miko) {
   const sectionsEl = document.getElementById('sections');
   const heroStatsEl = document.getElementById('heroStats');
   if (sectionsEl || heroStatsEl) {
-    fetch(`content/case-studies/${stem}.json`).then(r => r.ok ? r.json() : null).then(d => {
+    fetch(`${assetPrefix}content/case-studies/${stem}.json`).then(r => r.ok ? r.json() : null).then(d => {
       if (!d) return;
       applyCmsData(d);
       if (heroStatsEl && Array.isArray(d.heroStats)) {
@@ -137,13 +155,13 @@ if (ft && miko) {
       <p class="more">Read the case study →</p></a>`;
     Promise.all([
       pageDataPromise,
-      fetch('content/case-studies-index.json').then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`${assetPrefix}content/case-studies-index.json`).then(r => r.ok ? r.json() : null).catch(() => null),
     ]).then(([pageData, list]) => {
       const extra = (pageData && Array.isArray(pageData.extraCards)) ? pageData.extraCards : [];
       const auto = Array.isArray(list) ? list : [];
       const html =
         extra.map(c => cardHtml(c.link || '#', c.category, c.cover, c.title, c.meta, c.summary)).join('') +
-        auto.map(c => cardHtml(`${c.urlSlug}.html`, c.cardCategory, c.cover, c.pageTitle, c.cardDate, c.cardSummary)).join('');
+        auto.map(c => cardHtml(`case-studies/${c.urlSlug}.html`, c.cardCategory, c.cover, c.pageTitle, c.cardDate, c.cardSummary)).join('');
       casesEl.insertAdjacentHTML('beforeend', html);
     }).catch(() => {});
   }

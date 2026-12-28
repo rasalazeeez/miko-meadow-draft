@@ -2,10 +2,12 @@
 """Turns each content/case-studies/<slug>.json entry (created via the
 Sveltia CMS "Create New Case Study" collection) into a real, live page:
 
-  1. Ensures <slug>.html exists at the repo root (a copy of
+  1. Ensures case-studies/<slug>.html exists (a copy of
      templates/case-study.html — the actual content loads client-side
      from the JSON file via site.js, so every generated page is
      byte-identical boilerplate; nothing here is templated per-entry).
+     Pages live under case-studies/ alongside the two hand-built case
+     studies (also moved there), not at the site root.
   2. Rebuilds content/case-studies-index.json, the manifest the Case
      Studies hub page (case-studies.html) reads to append a card per
      new-style case study after the two hand-built ones.
@@ -28,6 +30,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT_DIR = ROOT / "content" / "case-studies"
+PAGES_DIR = ROOT / "case-studies"
 TEMPLATE = ROOT / "templates" / "case-study.html"
 INDEX_JSON = ROOT / "content" / "case-studies-index.json"
 GENERATED_MANIFEST = ROOT / "content" / "case-studies-generated.json"
@@ -66,11 +69,12 @@ def main() -> int:
             print(f"Skipping {jf.name}: invalid JSON ({e})", file=sys.stderr)
             continue
 
-        page_path = ROOT / f"{slug}.html"
+        page_path = PAGES_DIR / f"{slug}.html"
         if not page_path.exists():
+            PAGES_DIR.mkdir(parents=True, exist_ok=True)
             page_path.write_text(template_html, encoding="utf-8")
             changed.append(str(page_path.relative_to(ROOT)))
-            print(f"Created {page_path.name}")
+            print(f"Created {page_path.relative_to(ROOT)}")
 
         entries.append({
             "urlSlug": slug,
@@ -96,11 +100,11 @@ def main() -> int:
         previously_generated = set()
 
     for orphan_slug in sorted(previously_generated - current_slugs):
-        orphan_path = ROOT / f"{orphan_slug}.html"
+        orphan_path = PAGES_DIR / f"{orphan_slug}.html"
         if orphan_path.exists():
             orphan_path.unlink()
             changed.append(str(orphan_path.relative_to(ROOT)))
-            print(f"Removed {orphan_path.name} (its content/case-studies/{orphan_slug}.json was deleted)")
+            print(f"Removed {orphan_path.relative_to(ROOT)} (its content/case-studies/{orphan_slug}.json was deleted)")
 
     generated_json = json.dumps(sorted(current_slugs), indent=2, ensure_ascii=False) + "\n"
     if write_if_changed(GENERATED_MANIFEST, generated_json):
@@ -110,7 +114,7 @@ def main() -> int:
         sm = SITEMAP.read_text(encoding="utf-8")
         start, end = "<!-- new-case-studies:start -->", "<!-- new-case-studies:end -->"
         block_lines = "\n".join(
-            f'  <url><loc>{SITE_URL}/{e["urlSlug"]}.html</loc><priority>0.6</priority></url>'
+            f'  <url><loc>{SITE_URL}/case-studies/{e["urlSlug"]}.html</loc><priority>0.6</priority></url>'
             for e in entries
         )
         block = f"{start}\n{block_lines}\n  {end}" if entries else f"{start}\n  {end}"

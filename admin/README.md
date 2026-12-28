@@ -121,12 +121,25 @@ opening line, the "skip the climb" list) is already wired up in
 for whenever the page is turned back on. Editing those fields now is safe —
 they simply won't be visible until the page is re-enabled.
 
+## Case studies live under /case-studies/
+
+Case Study 01, Case Study 02, and every page made through "➕ Create New
+Case Study" all live at `yoursite.com/case-studies/<slug>.html` — one
+family, grouped together in the sidebar under "📂 Case Studies" (the hub
+page), with "↳" marking the pages that belong under it. The hub page
+itself (`case-studies.html`) stays at the site root, same as before.
+
+The two old root-level addresses (`yoursite.com/case-study-01.html` and
+`.../case-study-02.html`) still work — each is now a small redirect page
+that forwards straight to the new location, so no old link anyone has
+shared or bookmarked breaks.
+
 ## Creating a brand-new case study page
 
 Every collection above edits one fixed, existing page. "➕ Create New Case
 Study" is different: it makes a brand-new page with its own clean URL
-(`yoursite.com/your-slug.html`), fully through this CMS — no chat session
-needed.
+(`yoursite.com/case-studies/your-slug.html`), fully through this CMS — no
+chat session needed.
 
 How it works:
 
@@ -139,9 +152,9 @@ How it works:
    Inbox list, or a closing Point/CTA. These are the same building blocks
    Case Study 01 and 02 are made of.
 3. Save. A GitHub Action (`.github/workflows/build-case-studies.yml`)
-   notices the new entry, creates the real `<slug>.html` page, adds a card
-   for it on the Case Studies hub automatically, and updates the sitemap
-   — usually live within a minute or two of saving.
+   notices the new entry, creates the real `case-studies/<slug>.html`
+   page, adds a card for it on the Case Studies hub automatically, and
+   updates the sitemap — usually live within a minute or two of saving.
 4. Come back to the same entry any time afterward to edit its text, swap
    images, or add/remove/reorder sections — same as any other page.
 
@@ -164,7 +177,8 @@ featuring one case study above the others, or linking to something that
 isn't a case study at all. For that, open **"Case Studies page"** →
 **Extra cards**. Each one has the same fields as a hub card (category,
 cover image, title, date line, summary) plus a **Link**, which can point
-at any page on the site (e.g. `spring-sale.html`) or a full external URL.
+at any page on the site (e.g. `about.html`, or `case-studies/spring-sale.html`
+for a case study) or a full external URL.
 
 Extra cards always render right after the two cards at the top (An
 AI-Native Content Operation, The Meadow Room) and before the
