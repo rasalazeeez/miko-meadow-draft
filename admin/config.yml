@@ -11,8 +11,8 @@ backend:
 # admin/README.md for how.
 local_backend: true
 
-media_folder: "cms-uploads"
-public_folder: "/cms-uploads"
+media_folder: "assets"
+public_folder: "/assets"
 
 collections:
   - name: "site"

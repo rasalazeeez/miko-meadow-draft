@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miko & the Meadow — the climb</title>
 <meta name="description" content="Miko & the Meadow: a quiet animated world, and the place AI marketing is tested before it is written about. AI marketing projects, field notes and case studies.">
-<meta property="og:type" content="website"><meta property="og:title" content="Miko & the Meadow"><meta property="og:description" content="A quiet animated world, and the place AI marketing is tested before it is written about."><meta property="og:image" id="ogImage" content="miko.webp">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Miko & the Meadow"><meta name="twitter:description" content="A quiet animated world, and the place AI marketing is tested before it is written about."><meta name="twitter:image" id="twitterImage" content="miko.webp">
+<meta property="og:type" content="website"><meta property="og:title" content="Miko & the Meadow"><meta property="og:description" content="A quiet animated world, and the place AI marketing is tested before it is written about."><meta property="og:image" id="ogImage" content="assets/miko.webp">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Miko & the Meadow"><meta name="twitter:description" content="A quiet animated world, and the place AI marketing is tested before it is written about."><meta name="twitter:image" id="twitterImage" content="assets/miko.webp">
 <script>{const m={"#world":"world.html","#ai-marketing":"ai-marketing.html","#meadow-room":"meadow-room.html","#case-studies":"case-studies.html","#about":"about.html","#contact":"about.html#contact"};if(m[location.hash])location.replace(m[location.hash])}</script>
 <meta name="claude:search" content="The Miko &amp; the Meadow website climb: a continuous scroll-driven 3D hike from a golden sunrise meadow, through a dappled forest, past a round canvas tent with a campfire and an open book, up a snowy slope with route flags and a ridge, through the clouds to a high turquoise alpine lake where a boy sits with a turtle. Five stops on the trail open their own pages: The World, AI Marketing, Meadow Room, Case Studies and About.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500.css">
@@ -690,7 +690,7 @@ miko.geometry.translate(0, MIKO_H / 2, 0); miko.position.copy(mikoAt).y -= .04; 
 const mikoShadow = new THREE.Mesh(new THREE.PlaneGeometry(MIKO_W * 1.05, .55), new THREE.MeshBasicMaterial({ map: paint(128, 64, (g, w, h) => { const r = g.createRadialGradient(64, 32, 2, 64, 32, 60); r.addColorStop(0, 'rgba(30,30,28,.45)'); r.addColorStop(1, 'rgba(30,30,28,0)'); g.setTransform(1, 0, 0, .5, 0, 16); g.fillStyle = r; g.fillRect(0, 0, w, h * 2); }), transparent: true, depthWrite: false }));
 mikoShadow.rotation.x = -Math.PI / 2; mikoShadow.position.copy(mikoAt).add(new THREE.Vector3(0, .03, .02)); scene.add(mikoShadow);
 let mikoReady = false;
-new THREE.TextureLoader().load('miko.webp', t => { t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; mikoMat.uniforms.uMap.value = t; mikoReady = true; if (TEST) window.__mikoReady = true; }, undefined, () => { if (TEST) window.__mikoReady = true; });
+new THREE.TextureLoader().load('assets/miko.webp', t => { t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; mikoMat.uniforms.uMap.value = t; mikoReady = true; if (TEST) window.__mikoReady = true; }, undefined, () => { if (TEST) window.__mikoReady = true; });
 
 /* soft contact shadows */
 { const tex = paint(128, 128, (g, w) => { const r = g.createRadialGradient(64, 64, 4, 64, 64, 64); r.addColorStop(0, 'rgba(20,26,22,.5)'); r.addColorStop(1, 'rgba(20,26,22,0)'); g.fillStyle = r; g.fillRect(0, 0, w, w); });
