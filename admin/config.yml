@@ -1,0 +1,27 @@
+# Experimental CMS panel — edits here commit straight to this GitHub repo.
+# Only one field is wired up so far (the "Why Miko needed one" paragraph on
+# the Meadow Room page), as a proof of concept. See admin/README.md.
+
+backend:
+  name: github
+  repo: rasalazeeez/miko-meadow-draft
+  branch: main
+
+# Lets you try this against a local clone with zero login at all — see
+# admin/README.md for how.
+local_backend: true
+
+media_folder: "cms-uploads"
+public_folder: "/cms-uploads"
+
+collections:
+  - name: "meadow_room"
+    label: "Meadow Room page"
+    files:
+      - name: "meadow_room_content"
+        label: "Editable text — Meadow Room"
+        file: "content/meadow-room.json"
+        fields:
+          - label: "\u201cWhy Miko needed one\u201d paragraph"
+            name: "why_miko_lead"
+            widget: "text"

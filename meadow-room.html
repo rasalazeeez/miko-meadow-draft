@@ -31,7 +31,7 @@
 
 <section class="sec tint"><div class="wrap two">
 <div><h2>Why Miko needed one</h2></div>
-<div><p class="lead">One person was making an animated series and marketing it alone. Nine weeks and 45 posts in, the output stalled for ten weeks and added only around 230 views. The problem was never the episodes — it was everything around them.</p>
+<div><p class="lead" id="whyMikoLead">One person was making an animated series and marketing it alone. Nine weeks and 45 posts in, the output stalled for ten weeks and added only around 230 views. The problem was never the episodes — it was everything around them.</p>
 <p class="meta"><span class="chip e e-real" title="Evidence: Real">Real</span><span class="small">Source: Miko’s own platform exports, 2026. Exact periods to be added.</span></p></div>
 </div></section>
 
@@ -127,5 +127,15 @@
 <p class="out" role="status"></p>
 </form></div></dialog>
 <script src="site.js"></script>
-<script>if(matchMedia("(prefers-reduced-motion: reduce)").matches){const v=document.getElementById("sysVideo");if(v){v.removeAttribute("autoplay");v.pause()}}</script></body>
+<script>if(matchMedia("(prefers-reduced-motion: reduce)").matches){const v=document.getElementById("sysVideo");if(v){v.removeAttribute("autoplay");v.pause()}}</script>
+<script>
+/* CMS-editable content: loads content/meadow-room.json if present and overwrites
+   the matching element(s). If the fetch fails (offline, file://, no network),
+   the static text already in the HTML above is left exactly as it is. */
+fetch("content/meadow-room.json").then(function(r){return r.ok?r.json():null}).then(function(d){
+  if(!d)return;
+  if(d.why_miko_lead){const el=document.getElementById("whyMikoLead");if(el)el.textContent=d.why_miko_lead}
+}).catch(function(){});
+</script>
+</body>
 </html>
