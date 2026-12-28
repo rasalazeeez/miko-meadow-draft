@@ -11,6 +11,12 @@ Sveltia CMS "Create New Case Study" collection) into a real, live page:
      new-style case study after the two hand-built ones.
   3. Adds each new page's URL to sitemap.xml, inside a marked block,
      without touching anything else in the file.
+  4. Removes a generated <slug>.html page once its content/case-studies/
+     <slug>.json is deleted (e.g. via the CMS's Delete button) — but
+     ONLY pages this script itself created, tracked in
+     content/case-studies-generated.json, so a hand-built page (like
+     case-study-01.html) can never be touched even if its slug happens
+     to collide.
 
 Safe to re-run: only writes a file if its contents actually changed,
 so a run with nothing new to do makes zero commits.
@@ -24,6 +30,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT_DIR = ROOT / "content" / "case-studies"
 TEMPLATE = ROOT / "templates" / "case-study.html"
 INDEX_JSON = ROOT / "content" / "case-studies-index.json"
+GENERATED_MANIFEST = ROOT / "content" / "case-studies-generated.json"
 SITEMAP = ROOT / "sitemap.xml"
 SITE_URL = "https://mikomeadow.com"
 
@@ -78,6 +85,26 @@ def main() -> int:
     if write_if_changed(INDEX_JSON, index_json):
         changed.append(str(INDEX_JSON.relative_to(ROOT)))
         print(f"Updated {INDEX_JSON.name} ({len(entries)} case stud{'y' if len(entries)==1 else 'ies'})")
+
+    # Clean up pages for entries that were deleted via the CMS. Only ever
+    # remove a page whose slug was previously recorded as *this script's*
+    # own output — never a hand-built page, even if slugs happened to match.
+    current_slugs = {e["urlSlug"] for e in entries}
+    try:
+        previously_generated = set(json.loads(GENERATED_MANIFEST.read_text(encoding="utf-8")))
+    except (FileNotFoundError, json.JSONDecodeError):
+        previously_generated = set()
+
+    for orphan_slug in sorted(previously_generated - current_slugs):
+        orphan_path = ROOT / f"{orphan_slug}.html"
+        if orphan_path.exists():
+            orphan_path.unlink()
+            changed.append(str(orphan_path.relative_to(ROOT)))
+            print(f"Removed {orphan_path.name} (its content/case-studies/{orphan_slug}.json was deleted)")
+
+    generated_json = json.dumps(sorted(current_slugs), indent=2, ensure_ascii=False) + "\n"
+    if write_if_changed(GENERATED_MANIFEST, generated_json):
+        changed.append(str(GENERATED_MANIFEST.relative_to(ROOT)))
 
     if SITEMAP.exists():
         sm = SITEMAP.read_text(encoding="utf-8")
