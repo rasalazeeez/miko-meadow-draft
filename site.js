@@ -63,15 +63,35 @@ if (ft && miko) {
 }
 
 /* CMS-editable content: fills in any element whose id matches a key in
-   content/<page>.json (e.g. about.html reads content/about.json). If the
-   fetch fails for any reason (offline, blocked, file missing), nothing
-   happens and the static text already baked into the HTML stays as-is. */
+   content/site.json (shared across every page) or content/<page>.json
+   (e.g. about.html reads content/about.json). If a fetch fails for any
+   reason (offline, blocked, file missing), nothing happens and the
+   static content already baked into the HTML stays as-is.
+   Text elements get their textContent replaced; <img> gets a new src;
+   <video> gets a new poster; <meta> gets a new content attribute; an
+   inline SVG <image> gets a new href. The special key "share_image"
+   updates both the og:image and twitter:image meta tags at once. */
 (() => {
+  const setCmsValue = (id, value) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const tag = el.tagName;
+    if (tag === 'IMG') el.src = value;
+    else if (tag === 'VIDEO') el.poster = value;
+    else if (tag === 'META') el.setAttribute('content', value);
+    else if (tag === 'image' || tag === 'IMAGE') el.setAttribute('href', value);
+    else el.textContent = value;
+  };
+  const applyCmsData = d => {
+    if (!d) return;
+    Object.keys(d).forEach(k => {
+      if (k === 'share_image') { setCmsValue('ogImage', d[k]); setCmsValue('twitterImage', d[k]); return; }
+      setCmsValue(k, d[k]);
+    });
+  };
   let stem = location.pathname.split('/').pop().replace(/\.html$/, '');
   if (!stem) stem = 'index';
-  fetch(`content/${stem}.json`).then(r => r.ok ? r.json() : null).then(d => {
-    if (!d) return;
-    Object.keys(d).forEach(k => { const el = document.getElementById(k); if (el) el.textContent = d[k]; });
-  }).catch(() => {});
+  fetch('content/site.json').then(r => r.ok ? r.json() : null).then(applyCmsData).catch(() => {});
+  fetch(`content/${stem}.json`).then(r => r.ok ? r.json() : null).then(applyCmsData).catch(() => {});
 })();
 }

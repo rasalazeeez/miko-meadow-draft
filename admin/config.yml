@@ -15,6 +15,17 @@ media_folder: "cms-uploads"
 public_folder: "/cms-uploads"
 
 collections:
+  - name: "site"
+    label: "Whole site"
+    files:
+      - name: "site_content"
+        label: "Shared settings (used on every page)"
+        file: "content/site.json"
+        fields:
+          - label: "Social share image (shown when the site is linked on LinkedIn, Twitter/X, etc.)"
+            name: "share_image"
+            widget: "image"
+
   - name: "about"
     label: "About page"
     files:
@@ -70,6 +81,9 @@ collections:
           - label: "About Contact Intro"
             name: "aboutContactIntro"
             widget: "text"
+          - label: "Hero portrait (the Miko image painted into the mountain scene)"
+            name: "aboutHeroPortrait"
+            widget: "image"
 
   - name: "ai_marketing"
     label: "AI Marketing page"
@@ -670,6 +684,9 @@ collections:
           - label: "Mr Own Lead"
             name: "mrOwnLead"
             widget: "text"
+          - label: "Video poster image (the still shown before the video plays)"
+            name: "sysVideo"
+            widget: "image"
 
   - name: "note_ai_sources"
     label: "Field Note — An AI brief is only as good as its sources"
