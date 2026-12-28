@@ -1,11 +1,32 @@
-# Editing the site's text here
+# Editing the site's text and images here
 
 Every page's real content — headings, lead paragraphs, bios, card copy,
-stats, quotes, field-note bodies — is now editable from this panel. Eleven
-pages, 284 fields in total, one collection per page in `admin/config.yml`:
-About, AI Marketing, Case Studies, both case study pages, Meadow Room, all
-three Field Notes, The World, and the home page (currently paused — see the
-note at the end).
+stats, quotes, field-note bodies — is editable from this panel. Eleven
+pages, 284 text fields in total, one collection per page in
+`admin/config.yml`: About, AI Marketing, Case Studies, both case study
+pages, Meadow Room, all three Field Notes, The World, and the home page
+(currently paused — see the note at the end).
+
+Three images are also editable, under "Whole site", "About page" and
+"Meadow Room page" respectively:
+- **Social share image** — the picture shown when a link to the site is
+  posted on LinkedIn, Twitter/X, etc. One field, used on every page.
+- **About hero portrait** — the Miko figure painted into the About page's
+  mountain-scene artwork.
+- **Video poster** — the still shown before the "system decides" video on
+  Meadow Room plays.
+
+Not made editable, on purpose: the small figure that runs across the
+footer on every page is built from eleven separate, precisely-positioned
+image pieces (a character rig), not one picture — swapping any single
+piece would misalign the animation rather than just change an image. The
+painted backdrop art behind each page's heading is code, not a file, so
+there's nothing to upload in its place. And the home page's 3D scene uses
+its image as a texture wrapped around a model — a replacement with
+different proportions would likely look stretched or broken rather than
+just appear as a picture, so that one's left alone for now. Any of these
+can be revisited as a design decision later; they're just not simple
+image-swap candidates today.
 
 Left out on purpose, everywhere: navigation labels, button labels, ARIA
 labels, footer legal text, status/evidence chips, icon markup and anything
