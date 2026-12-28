@@ -100,9 +100,9 @@ button{font:inherit;color:inherit}
 <main id="track" aria-label="The climb">
 <section class="cap" data-r="0,0,.035,.06" aria-labelledby="c0">
 <h1 id="c0">Miko &amp; the Meadow</h1>
-<p class="lede">A quiet animated world, and the place we test AI marketing before we write about it.</p>
+<p class="lede" id="homeLede">A quiet animated world, and the place we test AI marketing before we write about it.</p>
 <div class="doors"><button class="go" data-to="world">Explore the World</button><button class="go ghost" data-to="ai">Explore the AI Marketing Project</button></div>
-<span class="hint">Or scroll to begin the climb</span>
+<span class="hint" id="homeScrollHint">Or scroll to begin the climb</span>
 </section>
 </main>
 
@@ -171,14 +171,14 @@ body.flat #plain .x{display:none}
 <section id="plain" class="sheet" aria-labelledby="pt" tabindex="-1">
 <div class="in">
 <h2 id="pt">The trail, without the climb</h2>
-<p class="lead">Every stop on the mountain is also a plain page. Open any of them directly.</p>
+<p class="lead" id="plainLead">Every stop on the mountain is also a plain page. Open any of them directly.</p>
 <ol>
-<li><h3><a href="world.html">The World</a></h3><span class="st">Open</span><p>Miko, the turtle, the episodes and where the story is going.</p></li>
-<li><h3><a href="ai-marketing.html">AI Marketing</a></h3><span class="st">Open</span><p>Miko’s marketing, run with AI, and what we learned from it.</p></li>
-<li><h3><a href="meadow-room.html">Meadow Room</a></h3><span class="st">Open</span><p>The bespoke AI-enabled marketing system built for Miko, and where a person decides.</p></li>
-<li><h3><a href="case-studies.html">Case Studies</a></h3><span class="st">Open</span><p>Complete projects: owned brand, Meadow Room, career work and, in time, client work.</p></li>
-<li><h3><a href="about.html">About</a></h3><span class="st">Open</span><p>Rasal Azeez, and the way to get in touch.</p></li>
-<li><h3><a href="about.html#contact">Get in touch</a></h3><span class="st">Form not connected yet</span><p>Roles, AI marketing projects and collaborations.</p></li>
+<li><h3><a href="world.html" id="plainItem1LinkText">The World</a></h3><span class="st">Open</span><p id="plainItem1Body">Miko, the turtle, the episodes and where the story is going.</p></li>
+<li><h3><a href="ai-marketing.html" id="plainItem2LinkText">AI Marketing</a></h3><span class="st">Open</span><p id="plainItem2Body">Miko’s marketing, run with AI, and what we learned from it.</p></li>
+<li><h3><a href="meadow-room.html" id="plainItem3LinkText">Meadow Room</a></h3><span class="st">Open</span><p id="plainItem3Body">The bespoke AI-enabled marketing system built for Miko, and where a person decides.</p></li>
+<li><h3><a href="case-studies.html" id="plainItem4LinkText">Case Studies</a></h3><span class="st">Open</span><p id="plainItem4Body">Complete projects: owned brand, Meadow Room, career work and, in time, client work.</p></li>
+<li><h3><a href="about.html" id="plainItem5LinkText">About</a></h3><span class="st">Open</span><p id="plainItem5Body">Rasal Azeez, and the way to get in touch.</p></li>
+<li><h3><a href="about.html#contact" id="plainItem6LinkText">Get in touch</a></h3><span class="st">Form not connected yet</span><p id="plainItem6Body">Roles, AI marketing projects and collaborations.</p></li>
 </ol>
 <button class="go x" data-close>Back to the climb</button>
 </div>
@@ -196,6 +196,7 @@ body.flat #plain .x{display:none}
 </div>
 </section>
 
+<script src="site.js"></script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>

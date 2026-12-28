@@ -1,14 +1,23 @@
-# Trying the CMS experiment
+# Editing the site's text here
 
-This is a proof of concept, not the real thing yet: exactly one piece of text
-on one page (the "Why Miko needed one" paragraph on Meadow Room) is wired up
-to be editable here, so the mechanics can be tried safely before deciding
-whether it's worth doing properly.
+Every page's real content — headings, lead paragraphs, bios, card copy,
+stats, quotes, field-note bodies — is now editable from this panel. Eleven
+pages, 284 fields in total, one collection per page in `admin/config.yml`:
+About, AI Marketing, Case Studies, both case study pages, Meadow Room, all
+three Field Notes, The World, and the home page (currently paused — see the
+note at the end).
 
-How it works: that paragraph's text now lives in `content/meadow-room.json`
-instead of only inside the HTML. The page fetches that file and fills the
-paragraph in; if the fetch fails for any reason, the original static text
-already in the HTML stays exactly as it is, so nothing can break the page.
+Left out on purpose, everywhere: navigation labels, button labels, ARIA
+labels, footer legal text, status/evidence chips, icon markup and anything
+mixed with a link or other inline formatting. Those stay as plain HTML so
+editing text here can never break a link or a layout.
+
+How it works: each page's editable text lives in its own
+`content/<page>.json` file instead of only inside the HTML. A single shared
+loader in `site.js` reads the current page's filename, fetches the matching
+JSON, and fills each piece of text into the element with the matching `id`.
+If the fetch fails for any reason, the original static text already baked
+into the HTML stays exactly as it is — nothing here can break a page.
 
 ## Option A — try it with zero setup, fully offline
 
@@ -18,8 +27,9 @@ already in the HTML stays exactly as it is, so nothing can break the page.
    Edge, Brave — not Safari or Firefox, which don't support this yet).
 4. Sveltia CMS detects it's running against a local folder and asks for
    permission to read/write it directly — no login, no token, no network.
-5. Edit the paragraph and save. The change lands straight in your local
-   `content/meadow-room.json`. Commit and push it yourself when you're happy.
+5. Pick a page in the sidebar, edit a field and save. The change lands
+   straight in that page's `content/<page>.json` file. Commit and push it
+   yourself when you're happy.
 
 ## Option B — try it against the live GitHub repo
 
@@ -29,17 +39,25 @@ already in the HTML stays exactly as it is, so nothing can break the page.
    Contents: Read and write. Nothing else.
 3. Visit `https://rasalazeeez.github.io/miko-meadow-draft/admin/` and paste
    the token when asked.
-4. Edit the paragraph and save — this makes a real commit to the repo,
-   same as if it came from here.
+4. Pick a page, edit a field and save — this makes a real commit to the
+   repo, same as if it came from here.
 
 No OAuth app or extra server is needed for either option — Sveltia CMS
 supports both a local backend and a personal-access-token login for a
 single-person repo like this one.
 
-## If this feels worth it
+## The home page is a special case
 
-If editing a field this way feels better than asking for text changes in
-chat, more fields and pages can be moved over the same way — the labels on
-the case study cards, the stats, the bios, and so on. Everything else about
-the site (layout, structure, design) stays exactly as it is; only the text
-that changes often would move into small files like this one.
+The home page (the scroll-driven "climb") is currently paused — its
+`index.html` is renamed to `index.html.disabled` so GitHub Pages doesn't
+serve it, while the rest of the site stays live. Its editable text (the
+opening line, the "skip the climb" list) is already wired up in
+`content/index.json` and in this panel under "Home page (the climb)", ready
+for whenever the page is turned back on. Editing those fields now is safe —
+they simply won't be visible until the page is re-enabled.
+
+## Everything else about the site
+
+Layout, structure and design stay exactly as they are; only the text itself
+moved into small JSON files like these, one per page, next to the pages
+they belong to.

@@ -1,0 +1,22 @@
+{
+  "noteAprMeta": "In effect since 1 December 2026",
+  "noteAprLead": "Until 1 December 2026, every post on Miko’s channels needed a press of “publish” before it went out. That rule changed on purpose: the sign-off moved one step earlier, to the moment the finished render is uploaded.",
+  "noteAprH2Why": "Why we tried it",
+  "noteAprWhyBody": "A one-person operation means the owner is also the bottleneck. Pressing publish on every scheduled post, one by one, for work he had already approved by uploading it, was a second check with nothing new to catch. The question was whether the sign-off could move earlier without actually losing any control.",
+  "noteAprFig1Num": "1 Dec 2026",
+  "noteAprFig1Desc": "the date uploading a render became the approval",
+  "noteAprFig2Num": "≥90 min",
+  "noteAprFig2Desc": "minimum window to pull a scheduled post before it goes out",
+  "noteAprFig3Num": "4 states",
+  "noteAprFig3Desc": "every release is logged as shipped as-is, edited, rejected, or escalated",
+  "noteAprH2Changed": "What changed, and what didn’t",
+  "noteAprChangedBody1": "The scheduling and publishing step now schedules and auto-publishes a release once the render is uploaded, without a second sign-off at the publish button. The veto did not disappear — it moved to sit between scheduling and the slot. Any scheduled post can still be pulled, with a window of at least 90 minutes: overnight for an upload made during the day, about two hours for one made after 21:00.",
+  "noteAprChangedBody2": "Some decisions never moved: canon, the series’ narrative, and anything irreversible or needing the owner’s own logins stay his alone, uploaded render or not.",
+  "noteAprH2What": "What happened",
+  "noteAprWhatBody": "In practice the system now routinely schedules and publishes without the owner pressing a button a second time. One release in early December — a beat called “The cairn” — was uploaded at 12:07 Dubai, scheduled the same day for the next morning’s measured peak hour, and confirmed live across all three platforms by 10:06 the following day, with nothing further needed from the owner after the upload. Every output is still resolved into exactly one of four logged states, so an override reads as an override, never as a check that quietly passed.",
+  "noteAprH2Takeaway": "What another brand could take from it",
+  "noteAprTakeawayBody": "If a human sign-off has become a rubber stamp on work that was already approved earlier in the process, the fix isn’t to remove the sign-off — it’s to find where in the process real judgment is actually being exercised, and put the gate there instead. Keep the small number of decisions that truly need a person reserved for that person, and log every override as one.",
+  "noteAprH2Limits": "Limits",
+  "noteAprLimit1": "This is a governance change on one person’s own workflow, not a measured performance result — there is no chart to show for it.",
+  "noteAprLimit2": "It has been in effect a few weeks; the real test is whether anything slips through that shouldn’t, which the approval log is built to catch over time, not something a single snapshot can confirm."
+}

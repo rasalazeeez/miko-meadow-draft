@@ -61,4 +61,17 @@ if (ft && miko) {
   }, { threshold: .4 }).observe(ft);
   $$('.ft .cta').forEach(b => { b.addEventListener('click', () => { b.classList.add('lit'); setTimeout(() => b.classList.remove('lit'), 900); }); });
 }
+
+/* CMS-editable content: fills in any element whose id matches a key in
+   content/<page>.json (e.g. about.html reads content/about.json). If the
+   fetch fails for any reason (offline, blocked, file missing), nothing
+   happens and the static text already baked into the HTML stays as-is. */
+(() => {
+  let stem = location.pathname.split('/').pop().replace(/\.html$/, '');
+  if (!stem) stem = 'index';
+  fetch(`content/${stem}.json`).then(r => r.ok ? r.json() : null).then(d => {
+    if (!d) return;
+    Object.keys(d).forEach(k => { const el = document.getElementById(k); if (el) el.textContent = d[k]; });
+  }).catch(() => {});
+})();
 }

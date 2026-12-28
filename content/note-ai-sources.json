@@ -1,0 +1,21 @@
+{
+  "noteSrcMeta": "Measured · weekly market briefs, Nov–Dec 2026",
+  "noteSrcLead": "A weekly AI-written market-intelligence brief withdrew its own lead argument the week after publishing it, once every figure behind that argument was traced back to where it actually came from.",
+  "noteSrcH2Why": "Why we tried it",
+  "noteSrcWhyBody": "Miko’s weekly market brief surveys a fast-moving, hype-heavy niche: hand-painted, slow-cinema and AI-animation channels, most of them reporting their own numbers with no way to check them. The rule set for the brief was plain: every figure used as evidence has to be traced back to the actual page it came from, not to a summary of a summary.",
+  "noteSrcFig1Num": "1",
+  "noteSrcFig1Desc": "unsourced vendor blog post that a whole argument traced back to",
+  "noteSrcFig2Num": "~8.5 months",
+  "noteSrcFig2Desc": "how stale that post was when it was cited as current",
+  "noteSrcFig3Num": "0",
+  "noteSrcFig3Desc": "of the channel’s own figures could be confirmed on its own page",
+  "noteSrcH2What": "What happened",
+  "noteSrcWhatBody": "One week’s brief led with a comparable channel reportedly running 83.8K subscribers on 19 videos — a strong number, cited as a case for a format change. The next week’s brief re-checked that evidence before building on it, and found the channel’s own page carried no subscriber, video or view figure at all. Every number traced back to a single vendor blog post dated months earlier, itself unsourced. The comparison was discarded outright, not quietly downgraded, and the retraction was written into the very next brief rather than fixed without a trace.",
+  "noteSrcH2Changed": "What it changed",
+  "noteSrcChangedBody": "Every figure in the weekly brief is now required to carry a live, dated, named source directly on the page it came from. A number that only exists inside an aggregator, a vendor blog, or a summary of a summary gets flagged as unverified or left out, instead of being carried forward as fact because it was convenient.",
+  "noteSrcH2Takeaway": "What another brand could take from it",
+  "noteSrcTakeawayBody": "Before letting an AI-written brief or report drive a real decision, check whether its strongest-sounding number actually appears on a primary source, dated and named — and build that check into the process, not just into the moment something looks suspicious. A retracted argument, written down plainly as a retraction, is a sign the check is working, not a failure.",
+  "noteSrcH2Limits": "Limits",
+  "noteSrcLimit1": "This is a process discipline, not something that shows up as a chart — the real measure is how often a brief holds up on a second look, checked brief by brief.",
+  "noteSrcLimit2": "It only catches a bad source if someone, or something, actually goes back and checks it — the discipline has to be applied every week to mean anything."
+}
