@@ -152,6 +152,25 @@ If a future case study genuinely needs one of those, that one section gets
 built by hand (same as it was for CS1/CS2) and the rest of the page can
 still use the regular blocks.
 
+Deleting an entry (its **Delete** button) removes its page, its card, its
+sitemap entry and the manifest row together, cleanly — nothing is left
+behind live.
+
+### Pinning or featuring a card by hand
+
+Cards for new-style case studies above appear automatically — nothing to
+do beyond creating the entry. But sometimes you want more direct control:
+featuring one case study above the others, or linking to something that
+isn't a case study at all. For that, open **"Case Studies page"** →
+**Extra cards**. Each one has the same fields as a hub card (category,
+cover image, title, date line, summary) plus a **Link**, which can point
+at any page on the site (e.g. `spring-sale.html`) or a full external URL.
+
+Extra cards always render right after the two cards at the top (An
+AI-Native Content Operation, The Meadow Room) and before the
+automatically-generated ones. Drag to reorder them against each other;
+delete one to remove its card — nothing else is affected.
+
 ## Everything else about the site
 
 Layout, structure and design stay exactly as they are; only the text itself

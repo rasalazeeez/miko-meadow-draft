@@ -92,7 +92,8 @@ if (ft && miko) {
   let stem = location.pathname.split('/').pop().replace(/\.html$/, '');
   if (!stem) stem = 'index';
   fetch('content/site.json').then(r => r.ok ? r.json() : null).then(applyCmsData).catch(() => {});
-  fetch(`content/${stem}.json`).then(r => r.ok ? r.json() : null).then(applyCmsData).catch(() => {});
+  const pageDataPromise = fetch(`content/${stem}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
+  pageDataPromise.then(applyCmsData);
 
   /* New-style case studies (created from the CMS, one JSON file per page
      in content/case-studies/, matching the live page's own filename).
@@ -114,20 +115,36 @@ if (ft && miko) {
     }).catch(() => {});
   }
 
-  /* Case Studies hub page: append a card per new-style case study after
-     the two hand-built ones, from the manifest the build step maintains. */
+  /* Case Studies hub page: cards appear in this order —
+       1. The two hand-built cards already in the HTML (cs1/cs2).
+       2. "Extra cards" pinned by hand on the Case Studies page itself
+          (content/case-studies.json → extraCards), for featuring
+          something or linking outside the auto pipeline entirely.
+       3. One card per new-style case study, auto-generated from the
+          manifest the build step maintains whenever a case study is
+          created or deleted via the CMS — no manual step needed.
+     Both sources are awaited together so the order above is always
+     right, regardless of which fetch resolves first. */
   const casesEl = document.getElementById('cases');
   if (casesEl) {
-    fetch('content/case-studies-index.json').then(r => r.ok ? r.json() : null).then(list => {
-      if (!Array.isArray(list)) return;
-      casesEl.insertAdjacentHTML('beforeend', list.map(c => `
-        <a class="card" href="${esc(c.urlSlug)}.html">
-        <p class="small">${esc(c.cardCategory || '')}</p>
-        <div class="coverimg"><img src="${esc(c.cover || 'assets/shared/miko.webp')}" alt=""></div>
-        <h3>${esc(c.pageTitle || '')}</h3>
-        <p class="small" style="color:var(--rust)">${esc(c.cardDate || '')}</p>
-        <p>${esc(c.cardSummary || '')}</p>
-        <p class="more">Read the case study →</p></a>`).join(''));
+    const cardHtml = (href, category, cover, title, meta, summary) => `
+      <a class="card" href="${esc(href)}">
+      <p class="small">${esc(category || '')}</p>
+      <div class="coverimg"><img src="${esc(cover || 'assets/shared/miko.webp')}" alt=""></div>
+      <h3>${esc(title || '')}</h3>
+      <p class="small" style="color:var(--rust)">${esc(meta || '')}</p>
+      <p>${esc(summary || '')}</p>
+      <p class="more">Read the case study →</p></a>`;
+    Promise.all([
+      pageDataPromise,
+      fetch('content/case-studies-index.json').then(r => r.ok ? r.json() : null).catch(() => null),
+    ]).then(([pageData, list]) => {
+      const extra = (pageData && Array.isArray(pageData.extraCards)) ? pageData.extraCards : [];
+      const auto = Array.isArray(list) ? list : [];
+      const html =
+        extra.map(c => cardHtml(c.link || '#', c.category, c.cover, c.title, c.meta, c.summary)).join('') +
+        auto.map(c => cardHtml(`${c.urlSlug}.html`, c.cardCategory, c.cover, c.pageTitle, c.cardDate, c.cardSummary)).join('');
+      casesEl.insertAdjacentHTML('beforeend', html);
     }).catch(() => {});
   }
 
