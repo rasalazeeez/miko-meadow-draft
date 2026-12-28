@@ -16,6 +16,12 @@ Three images are also editable, under "Whole site", "About page" and
 - **Video poster** — the still shown before the "system decides" video on
   Meadow Room plays.
 
+All three images live in an `assets/` folder in the repo, and the CMS's
+image picker browses that same folder — so opening any image field shows
+you the picture currently in use (to confirm it, or pick something else
+already there) alongside the option to upload a new file. New uploads
+also land in `assets/`, so it stays the one place to look.
+
 Not made editable, on purpose: the small figure that runs across the
 footer on every page is built from eleven separate, precisely-positioned
 image pieces (a character rig), not one picture — swapping any single
