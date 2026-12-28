@@ -1,0 +1,47 @@
+name: Build new case studies
+
+# Fires whenever the CMS commits a new/changed entry under
+# content/case-studies/ (or the template changes). Turns each entry
+# into a real page, rebuilds the Case Studies hub manifest and the
+# sitemap, then commits the result straight back to main so GitHub
+# Pages (which deploys from this branch) picks it up on its own.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/case-studies/**"
+      - "templates/case-study.html"
+      - "scripts/build_case_studies.py"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-case-studies
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate pages, hub manifest and sitemap
+        run: python3 scripts/build_case_studies.py
+
+      - name: Commit any generated files
+        run: |
+          git config user.name "miko-site-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A -- '*.html' 'content/case-studies-index.json' 'sitemap.xml'
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit."
+          else
+            git commit -m "Build: new case study page(s) [skip ci]"
+            git push
+          fi

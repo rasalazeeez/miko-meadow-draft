@@ -1119,3 +1119,187 @@ collections:
           - label: "World Behind Note"
             name: "worldBehindNote"
             widget: "string"
+
+  # ---------------------------------------------------------------
+  # Create New Case Studies — unlike every collection above (which
+  # edits one fixed page), this is a "folder" collection: clicking
+  # New below creates a brand-new page with its own clean URL. Build
+  # it from the Sections list — pick a block type per section, same
+  # blocks every case study is built from. A small automated step
+  # (see .github/workflows/build-case-studies.yml) turns each new
+  # entry into a real live page and adds it to the Case Studies hub.
+  # ---------------------------------------------------------------
+  - name: "new_case_studies"
+    label: "➕ Create New Case Study"
+    folder: "content/case-studies"
+    create: true
+    delete: true
+    slug: "{{fields.urlSlug}}"
+    identifier_field: "pageTitle"
+    summary: "{{pageTitle}} → /{{urlSlug}}.html"
+    fields:
+      - label: "URL slug"
+        name: "urlSlug"
+        widget: "string"
+        hint: "Lowercase, hyphens only, no spaces — e.g. spring-sale. This becomes the live address: yoursite.com/spring-sale.html. Cannot be changed later without breaking the link."
+        pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Lowercase letters, numbers and hyphens only"]
+      - label: "Page title (browser tab & search engines)"
+        name: "pageTitle"
+        widget: "string"
+      - label: "Meta description (for search engines & link previews)"
+        name: "metaDescription"
+        widget: "text"
+      - label: "Card category (shown on the small label on the Case Studies hub card)"
+        name: "cardCategory"
+        widget: "string"
+        hint: "e.g. Owned brand, Client work, Meadow Room"
+      - label: "Card date line"
+        name: "cardDate"
+        widget: "string"
+        hint: "e.g. Case study 03 · January 2027"
+      - label: "Card summary (short teaser on the hub card)"
+        name: "cardSummary"
+        widget: "text"
+      - label: "Hero banner image (top of the page)"
+        name: "heroBanner"
+        widget: "image"
+        media_folder: "/assets/case-studies-new/{{slug}}"
+        public_folder: "/assets/case-studies-new/{{slug}}"
+      - label: "Heading (big title on the page itself)"
+        name: "pageH1"
+        widget: "string"
+      - label: "Tagline (under the heading)"
+        name: "pageTagline"
+        widget: "string"
+      - label: "Hero stats (up to 4 — the numbers under the tagline)"
+        name: "heroStats"
+        widget: "list"
+        max: 4
+        required: false
+        fields:
+          - {label: "Number", name: "num", widget: "string"}
+          - {label: "Label", name: "label", widget: "string"}
+      - label: "Sections"
+        name: "sections"
+        widget: "list"
+        hint: "Add as many sections as the story needs, in any order, in any mix of these block types."
+        types:
+          - label: "Text"
+            name: "text"
+            widget: "object"
+            fields:
+              - {label: "Heading", name: "heading", widget: "string"}
+              - {label: "Tinted background", name: "tint", widget: "boolean", default: false, required: false}
+              - {label: "Evidence badge", name: "badge", widget: "select", options: ["None", "Real", "Simulated", "Illustrative"], default: "None", required: false}
+              - {label: "Lead paragraph (larger intro text, optional)", name: "lead", widget: "text", required: false}
+              - {label: "Body (blank line between paragraphs)", name: "body", widget: "text", required: false}
+          - label: "Stats"
+            name: "stats"
+            widget: "object"
+            fields:
+              - {label: "Heading", name: "heading", widget: "string"}
+              - {label: "Small intro text", name: "small", widget: "string", required: false}
+              - {label: "Tinted background", name: "tint", widget: "boolean", default: false, required: false}
+              - {label: "Evidence badge", name: "badge", widget: "select", options: ["None", "Real", "Simulated", "Illustrative"], default: "None", required: false}
+              - label: "Stats (up to 4)"
+                name: "items"
+                widget: "list"
+                max: 4
+                fields:
+                  - {label: "Number", name: "num", widget: "string"}
+                  - {label: "Label", name: "label", widget: "string"}
+              - {label: "Closing paragraph (optional)", name: "body", widget: "text", required: false}
+          - label: "Steps"
+            name: "steps"
+            widget: "object"
+            fields:
+              - {label: "Heading", name: "heading", widget: "string"}
+              - {label: "Small intro text", name: "small", widget: "string", required: false}
+              - {label: "Tinted background", name: "tint", widget: "boolean", default: false, required: false}
+              - label: "Steps"
+                name: "items"
+                widget: "list"
+                fields:
+                  - {label: "Title", name: "title", widget: "string"}
+                  - {label: "Sub-label (optional)", name: "sub", widget: "string", required: false}
+              - {label: "Closing paragraph (optional)", name: "body", widget: "text", required: false}
+          - label: "Rows (title + description list)"
+            name: "rows"
+            widget: "object"
+            fields:
+              - {label: "Heading", name: "heading", widget: "string"}
+              - {label: "Small intro text", name: "small", widget: "string", required: false}
+              - {label: "Tinted background", name: "tint", widget: "boolean", default: false, required: false}
+              - label: "Items"
+                name: "items"
+                widget: "list"
+                fields:
+                  - {label: "Title", name: "title", widget: "string"}
+                  - {label: "Body", name: "body", widget: "text"}
+          - label: "Facts grid (small label/value cards)"
+            name: "facts"
+            widget: "object"
+            fields:
+              - {label: "Heading", name: "heading", widget: "string"}
+              - {label: "Small intro text", name: "small", widget: "string", required: false}
+              - {label: "Tinted background", name: "tint", widget: "boolean", default: false, required: false}
+              - label: "Facts"
+                name: "items"
+                widget: "list"
+                fields:
+                  - {label: "Label", name: "label", widget: "string"}
+                  - {label: "Value", name: "value", widget: "string"}
+              - {label: "Closing paragraph (optional)", name: "body", widget: "text", required: false}
+          - label: "Frames (clip / episode callouts)"
+            name: "frames"
+            widget: "object"
+            fields:
+              - {label: "Heading", name: "heading", widget: "string"}
+              - {label: "Small intro text", name: "small", widget: "string", required: false}
+              - {label: "Tinted background", name: "tint", widget: "boolean", default: false, required: false}
+              - label: "Frames"
+                name: "items"
+                widget: "list"
+                fields:
+                  - {label: "Caption line 1 (e.g. a filename)", name: "line1", widget: "string"}
+                  - {label: "Caption line 2 (optional)", name: "line2", widget: "string", required: false}
+              - {label: "Closing paragraph (optional)", name: "body", widget: "text", required: false}
+          - label: "Progress bars"
+            name: "bars"
+            widget: "object"
+            fields:
+              - {label: "Heading", name: "heading", widget: "string"}
+              - {label: "Small intro text", name: "small", widget: "string", required: false}
+              - {label: "Tinted background", name: "tint", widget: "boolean", default: false, required: false}
+              - label: "Bars"
+                name: "items"
+                widget: "list"
+                fields:
+                  - {label: "Label", name: "label", widget: "string"}
+                  - {label: "Percent (0–100, fills the bar)", name: "percent", widget: "number", value_type: "int", min: 0, max: 100}
+                  - {label: "Displayed value (e.g. 57%)", name: "display", widget: "string"}
+              - {label: "Closing note (optional)", name: "note", widget: "text", required: false}
+          - label: "Inbox list"
+            name: "inbox"
+            widget: "object"
+            fields:
+              - {label: "Heading", name: "heading", widget: "string"}
+              - {label: "Tinted background", name: "tint", widget: "boolean", default: false, required: false}
+              - label: "Items"
+                name: "items"
+                widget: "list"
+                fields:
+                  - {label: "Tag (e.g. Day 3)", name: "tag", widget: "string"}
+                  - {label: "Label", name: "label", widget: "string"}
+              - {label: "Closing paragraph (optional)", name: "body", widget: "text", required: false}
+          - label: "Point / closing CTA"
+            name: "point"
+            widget: "object"
+            fields:
+              - {label: "Heading", name: "heading", widget: "string"}
+              - {label: "Small intro text", name: "small", widget: "string", required: false}
+              - {label: "Tinted background", name: "tint", widget: "boolean", default: false, required: false}
+              - {label: "Body (optional)", name: "body", widget: "text", required: false}
+              - {label: "Quote (bold emphasis line, optional)", name: "quote", widget: "string", required: false}
+              - {label: "CTA text (optional)", name: "ctaText", widget: "string", required: false}
+              - {label: "CTA link (optional, e.g. about.html#contact)", name: "ctaLink", widget: "string", required: false}

@@ -121,6 +121,37 @@ opening line, the "skip the climb" list) is already wired up in
 for whenever the page is turned back on. Editing those fields now is safe —
 they simply won't be visible until the page is re-enabled.
 
+## Creating a brand-new case study page
+
+Every collection above edits one fixed, existing page. "➕ Create New Case
+Study" is different: it makes a brand-new page with its own clean URL
+(`yoursite.com/your-slug.html`), fully through this CMS — no chat session
+needed.
+
+How it works:
+
+1. Open "➕ Create New Case Study" and click **New**.
+2. Fill in the URL slug (this becomes the page's address — pick it
+   carefully, it's awkward to change later), the title, tagline, hero
+   image and hero stats, then build the body out of **Sections**: add as
+   many as the story needs, in any order, picking a block type per
+   section — Text, Stats, Steps, Rows, Facts grid, Frames, Progress bars,
+   Inbox list, or a closing Point/CTA. These are the same building blocks
+   Case Study 01 and 02 are made of.
+3. Save. A GitHub Action (`.github/workflows/build-case-studies.yml`)
+   notices the new entry, creates the real `<slug>.html` page, adds a card
+   for it on the Case Studies hub automatically, and updates the sitemap
+   — usually live within a minute or two of saving.
+4. Come back to the same entry any time afterward to edit its text, swap
+   images, or add/remove/reorder sections — same as any other page.
+
+What this can't do: a few things on Case Study 01 and 02 — the hand-plotted
+line chart and the multi-column data tables — aren't block types here,
+because a truly generic table/chart builder gets unwieldy as a CMS form.
+If a future case study genuinely needs one of those, that one section gets
+built by hand (same as it was for CS1/CS2) and the rest of the page can
+still use the regular blocks.
+
 ## Everything else about the site
 
 Layout, structure and design stay exactly as they are; only the text itself

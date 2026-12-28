@@ -93,5 +93,110 @@ if (ft && miko) {
   if (!stem) stem = 'index';
   fetch('content/site.json').then(r => r.ok ? r.json() : null).then(applyCmsData).catch(() => {});
   fetch(`content/${stem}.json`).then(r => r.ok ? r.json() : null).then(applyCmsData).catch(() => {});
+
+  /* New-style case studies (created from the CMS, one JSON file per page
+     in content/case-studies/, matching the live page's own filename).
+     Only does anything on a page built from templates/case-study.html,
+     which has empty #heroStats / #sections containers to fill. */
+  const sectionsEl = document.getElementById('sections');
+  const heroStatsEl = document.getElementById('heroStats');
+  if (sectionsEl || heroStatsEl) {
+    fetch(`content/case-studies/${stem}.json`).then(r => r.ok ? r.json() : null).then(d => {
+      if (!d) return;
+      applyCmsData(d);
+      if (heroStatsEl && Array.isArray(d.heroStats)) {
+        heroStatsEl.innerHTML = d.heroStats.map(s =>
+          `<div><b>${esc(s.num)}</b><span>${esc(s.label)}</span></div>`).join('');
+      }
+      if (sectionsEl && Array.isArray(d.sections)) {
+        sectionsEl.innerHTML = d.sections.map(renderSection).join('');
+      }
+    }).catch(() => {});
+  }
+
+  /* Case Studies hub page: append a card per new-style case study after
+     the two hand-built ones, from the manifest the build step maintains. */
+  const casesEl = document.getElementById('cases');
+  if (casesEl) {
+    fetch('content/case-studies-index.json').then(r => r.ok ? r.json() : null).then(list => {
+      if (!Array.isArray(list)) return;
+      casesEl.insertAdjacentHTML('beforeend', list.map(c => `
+        <a class="card" href="${esc(c.urlSlug)}.html">
+        <p class="small">${esc(c.cardCategory || '')}</p>
+        <div class="coverimg"><img src="${esc(c.cover || 'assets/shared/miko.webp')}" alt=""></div>
+        <h3>${esc(c.pageTitle || '')}</h3>
+        <p class="small" style="color:var(--rust)">${esc(c.cardDate || '')}</p>
+        <p>${esc(c.cardSummary || '')}</p>
+        <p class="more">Read the case study →</p></a>`).join(''));
+    }).catch(() => {});
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+
+  function para(body) {
+    return (body || '').split(/\n{2,}/).filter(Boolean)
+      .map(p => `<p>${esc(p)}</p>`).join('');
+  }
+
+  function renderSection(s) {
+    const tint = s.tint ? ' tint' : '';
+    const badgeMap = { Real: 'e-real', Simulated: 'e-sim', Illustrative: 'e-ill' };
+    const badge = s.badge && badgeMap[s.badge]
+      ? `<span class="chip e ${badgeMap[s.badge]}" title="Evidence: ${s.badge}">${s.badge}</span>` : '';
+    const small = s.small ? `<p class="small">${esc(s.small)}</p>` : '';
+    let right = '';
+    switch (s._template || s.type) {
+      case 'stats':
+        right = `<div class="stats" style="border-top:0;padding-top:0">${
+          (s.items || []).map(i => `<div><b>${esc(i.num)}</b><span>${esc(i.label)}</span></div>`).join('')
+        }</div>${s.body ? `<div style="margin-top:18px">${para(s.body)}</div>` : ''}`;
+        break;
+      case 'steps':
+        right = `<ol class="steps">${
+          (s.items || []).map(i => `<li>${esc(i.title)}${i.sub ? `<br><span class="small">${esc(i.sub)}</span>` : ''}</li>`).join('')
+        }</ol>${s.body ? `<div style="margin-top:18px">${para(s.body)}</div>` : ''}`;
+        break;
+      case 'rows':
+        right = `<ol class="rows">${
+          (s.items || []).map(i => `<li><b>${esc(i.title)}</b><p>${esc(i.body)}</p></li>`).join('')
+        }</ol>`;
+        break;
+      case 'facts':
+        right = `<div class="castgrid">${
+          (s.items || []).map(i => `<div><b>${esc(i.label)}</b>${esc(i.value)}</div>`).join('')
+        }</div>${s.body ? `<div style="margin-top:18px">${para(s.body)}</div>` : ''}`;
+        break;
+      case 'frames':
+        right = `<div class="frames">${
+          (s.items || []).map(i => `<div class="frame">${esc(i.line1)}${i.line2 ? `<br>${esc(i.line2)}` : ''}</div>`).join('')
+        }</div>${s.body ? `<div style="margin-top:14px">${para(s.body)}</div>` : ''}`;
+        break;
+      case 'bars':
+        right = `<ul class="bars">${
+          (s.items || []).map(i => `<li><span>${esc(i.label)}</span><i style="--p:${Number(i.percent) || 0}%"></i><b>${esc(i.display)}</b></li>`).join('')
+        }</ul>${s.note ? `<p class="note" style="margin-top:12px">${esc(s.note)}</p>` : ''}`;
+        break;
+      case 'inbox':
+        right = `<ul class="inbox">${
+          (s.items || []).map(i => `<li><span>${esc(i.tag)}</span>${esc(i.label)}</li>`).join('')
+        }</ul>${s.body ? `<div style="margin-top:16px">${para(s.body)}</div>` : ''}`;
+        break;
+      case 'point':
+        right = `${para(s.body)}${s.quote ? `<p><b>${esc(s.quote)}</b></p>` : ''}${
+          s.ctaText && s.ctaLink ? `<a class="cta" href="${esc(s.ctaLink)}">${esc(s.ctaText)}</a>` : ''}`;
+        break;
+      case 'text':
+      default:
+        right = `${s.lead ? `<p class="lead">${esc(s.lead)}</p>` : ''}${para(s.body)}`;
+    }
+    return `<section class="sec${tint}"><div class="wrap two">
+      <div><h2>${esc(s.heading)}</h2>${small}${badge}</div>
+      <div>${right}</div>
+      </div></section>`;
+  }
 })();
 }
