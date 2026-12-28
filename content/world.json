@@ -22,5 +22,11 @@
   "worldBehindHeading": "Behind the valley",
   "worldBehindLead": "Miko is also where the marketing gets tested. Every technique on this site is tried on this series first, then written down.",
   "worldBehindNote": "The journal and behind-the-scenes notes start with Episode 3.",
-  "worldHeroBanner": "assets/world/hero.svg"
+  "worldHeroBanner": "assets/world/world-hero.svg",
+  "worldChar1Cover": "assets/world/world-cover-miko.svg",
+  "worldChar2Cover": "assets/world/world-cover-turtle.svg",
+  "worldChar3Cover": "assets/world/world-cover-mountain.svg",
+  "worldEp1Cover": "assets/world/world-cover-episode-a.svg",
+  "worldEp2Cover": "assets/world/world-cover-episode-b.svg",
+  "worldEp3Cover": "assets/world/world-cover-episode-3.svg"
 }

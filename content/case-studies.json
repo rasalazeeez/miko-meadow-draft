@@ -14,5 +14,7 @@
   "csOwnedIntro": "These are owned projects, not client work. They show the method, and the evidence standard, that AI marketing projects here are held to.",
   "csEvidenceBody": "The category says what a project is. The evidence label says how much each figure can carry. The two are never merged: an owned-brand project can hold real measurements exactly like a client project would, each marked for what it actually is.",
   "csLandscapeBody": "AI marketing projects here start from your brand, audience, channels and approvals, never from a copied template.",
-  "csHeroBanner": "assets/case-studies/hero.svg"
+  "csHeroBanner": "assets/case-studies/case-studies-hero.svg",
+  "cs1Cover": "assets/case-studies/case-studies-cover-01.svg",
+  "cs2Cover": "assets/case-studies/case-studies-cover-02.svg"
 }

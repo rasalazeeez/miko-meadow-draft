@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" role="img">
+<defs><linearGradient id="cac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDE3EC"/><stop offset="1" stop-color="#E9C98E"/></linearGradient></defs>
+<rect width="800" height="240" fill="url(#cac)"/>
+<path d="M0 240 Q200 212 400 220 Q600 228 800 212 L800 240Z" fill="#7C8C5E" opacity=".75"/>
+<rect x="120" y="86" width="70" height="68" rx="4" fill="#2E3A2C" opacity=".85"/><rect x="210" y="86" width="70" height="68" rx="4" fill="#2E3A2C" opacity=".85"/><rect x="300" y="86" width="70" height="68" rx="4" fill="#2E3A2C" opacity=".85"/><rect x="390" y="86" width="70" height="68" rx="4" fill="#2E3A2C" opacity=".85"/><rect x="480" y="86" width="70" height="68" rx="4" fill="#2E3A2C" opacity=".85"/><rect x="570" y="86" width="70" height="68" rx="4" fill="#2E3A2C" opacity=".85"/>
+<line x1="420" y1="70" x2="455" y2="170" stroke="#C9572B" stroke-width="4" stroke-dasharray="3 7"/>
+<circle cx="420" cy="70" r="7" fill="none" stroke="#C9572B" stroke-width="4"/><circle cx="455" cy="170" r="7" fill="none" stroke="#C9572B" stroke-width="4"/>
+</svg>

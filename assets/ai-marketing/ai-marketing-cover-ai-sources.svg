@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" role="img">
+<defs><linearGradient id="cas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9DBC2"/><stop offset="1" stop-color="#9FAAA0"/></linearGradient></defs>
+<rect width="800" height="240" fill="url(#cas)"/>
+<path d="M220 190 Q220 90 400 100 Q580 90 580 190 Q400 170 220 190Z" fill="#F3EAD5" stroke="#B9A887" stroke-width="2"/>
+<line x1="400" y1="100" x2="400" y2="178" stroke="#B9A887" stroke-width="2"/>
+<path d="M250 130 Q320 118 390 126 M250 150 Q320 140 385 146 M415 126 Q480 118 550 130 M418 146 Q480 140 548 150" stroke="#8A8676" stroke-width="2" fill="none"/>
+<path d="M400 100 Q470 60 540 70" stroke="#C9572B" stroke-width="3" stroke-dasharray="2 8" fill="none"/>
+<circle cx="548" cy="68" r="8" fill="#C9572B"/>
+</svg>

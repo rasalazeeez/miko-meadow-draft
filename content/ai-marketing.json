@@ -20,5 +20,8 @@
   "aiCard3Title": "An AI brief is only as good as its sources",
   "aiCard3Meta": "Retraction, December 2026",
   "aiCard3Body": "Tracing every figure to its source caught the brief publicly retracting its own lead argument — an 83.8K-subscriber claim that was never confirmed.",
-  "aiHeroBanner": "assets/ai-marketing/hero.svg"
+  "aiHeroBanner": "assets/ai-marketing/ai-marketing-hero.svg",
+  "aiCard1Cover": "assets/ai-marketing/ai-marketing-cover-short-cuts.svg",
+  "aiCard2Cover": "assets/ai-marketing/ai-marketing-cover-approve-upload.svg",
+  "aiCard3Cover": "assets/ai-marketing/ai-marketing-cover-ai-sources.svg"
 }

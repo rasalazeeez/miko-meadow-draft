@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" role="img">
+<defs><linearGradient id="caa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7D3AE"/><stop offset="1" stop-color="#C98E6E"/></linearGradient></defs>
+<rect width="800" height="240" fill="url(#caa)"/>
+<rect x="260" y="70" width="280" height="110" rx="6" fill="#F3EAD5" stroke="#B9A887" stroke-width="2"/>
+<line x1="284" y1="96" x2="460" y2="96" stroke="#B9A887" stroke-width="3"/><line x1="284" y1="116" x2="500" y2="116" stroke="#B9A887" stroke-width="3"/><line x1="284" y1="136" x2="440" y2="136" stroke="#B9A887" stroke-width="3"/>
+<circle cx="470" cy="150" r="30" fill="#A94C22"/><circle cx="470" cy="150" r="30" fill="none" stroke="#7A3015" stroke-width="2"/>
+<path d="M458 150l8 8 14-16" fill="none" stroke="#F3EAD5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

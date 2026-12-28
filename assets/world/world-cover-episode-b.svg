@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" role="img">
+<defs><linearGradient id="ces" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#7C8C9C"/><stop offset=".55" stop-color="#CFE0DE"/><stop offset="1" stop-color="#F6DFA0"/>
+</linearGradient>
+<radialGradient id="cesun"><stop offset="0" stop-color="#FFF3CF"/><stop offset="1" stop-color="#FFF3CF" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="240" fill="url(#ces)"/>
+<circle cx="640" cy="80" r="60" fill="url(#cesun)"/><circle cx="640" cy="80" r="15" fill="#FFF1CC"/>
+<line x1="70" y1="30" x2="66" y2="44" stroke="#AFC2CE" stroke-width="2" opacity=".55"/><line x1="110" y1="55" x2="106" y2="69" stroke="#AFC2CE" stroke-width="2" opacity=".55"/><line x1="50" y1="70" x2="46" y2="84" stroke="#AFC2CE" stroke-width="2" opacity=".55"/><line x1="140" y1="20" x2="136" y2="34" stroke="#AFC2CE" stroke-width="2" opacity=".55"/><line x1="95" y1="90" x2="91" y2="104" stroke="#AFC2CE" stroke-width="2" opacity=".55"/>
+<path d="M120 150 A220 220 0 0 1 560 150" fill="none" stroke="#C9572B" stroke-width="6" opacity=".55"/>
+<path d="M140 160 A196 196 0 0 1 540 160" fill="none" stroke="#E8B74A" stroke-width="6" opacity=".55"/>
+<path d="M160 170 A172 172 0 0 1 520 170" fill="none" stroke="#6E8C5E" stroke-width="6" opacity=".55"/>
+<path d="M0 240 Q200 212 400 222 Q600 232 800 214 L800 240Z" fill="#5C7A86"/>
+<path d="M0 216 Q200 206 400 212 Q600 218 800 204" stroke="#EAF1EE" stroke-width="2" opacity=".4" fill="none"/>
+</svg>

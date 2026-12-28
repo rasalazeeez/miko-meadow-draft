@@ -7,7 +7,7 @@ pages, 284 text fields in total, one collection per page in
 pages, Meadow Room, all three Field Notes, The World, and the home page
 (currently paused — see the note at the end).
 
-Twenty images are editable in total, organized into subfolders under
+Thirty-one images are editable in total, organized into subfolders under
 `assets/` so each field's picker only shows the pictures relevant to it:
 
 - **Whole site** (`assets/shared/`) — the social share image (shown when a
@@ -17,8 +17,9 @@ Twenty images are editable in total, organized into subfolders under
   painted into the About page's mountain-scene artwork.
 - **AI Marketing, Case Studies, both Case Study pages, Meadow Room, and
   The World** — each page's own banner image, the full painted scene
-  shown at the top (each in its own `assets/<page>/` subfolder, e.g.
-  `assets/world/`, `assets/ai-marketing/`).
+  shown at the top, plus the smaller card/episode cover images described
+  below (each in its own `assets/<page>/` subfolder, e.g. `assets/world/`,
+  `assets/ai-marketing/`).
 - **Meadow Room page** (`assets/meadow-room/`) — also the video poster,
   the still shown before the "system decides" video plays.
 
@@ -33,29 +34,43 @@ misalign the figure rather than just change how it looks. Replace all
 eleven with a new matched set, or leave them as they are — not a mix of
 old and new pieces.
 
-**The page banners:** these used to be hand-painted directly in each
-page's code (gradients and shapes with no underlying file), which is why
-they weren't editable before. Each one has now been saved out as its own
-image file, so the banner on AI Marketing, Case Studies, Case Study 1,
-Case Study 2, Meadow Room, and The World can each be replaced from this
-panel like any other picture. The About page's banner is the one
-exception, left as-is for now, because its hero scene has the portrait
-image embedded inside it as a separate moving piece — flattening it into
-one picture would mean losing the ability to swap the portrait on its own.
+**The page banners and card/episode covers:** these used to be
+hand-painted directly in each page's code (gradients and shapes with no
+underlying file), which is why they weren't editable before and didn't
+show up anywhere in this panel's asset library. Each one has now been
+saved out as its own image file, so:
+- the banner on AI Marketing, Case Studies, Case Study 1, Case Study 2,
+  Meadow Room, and The World,
+- the 3 "what held up under testing" card covers on AI Marketing,
+- the 2 case covers on Case Studies, and
+- the 3 character covers (Miko, the turtle, the mountain) plus 3 episode
+  covers on The World
+
+can each be replaced from this panel like any other picture. The About
+page's banner is the one exception, left as-is for now, because its hero
+scene has the portrait image embedded inside it as a separate moving
+piece — flattening it into one picture would mean losing the ability to
+swap the portrait on its own.
 
 Each image field's picker is scoped to its own subfolder, so opening a
 field only shows the pictures relevant to it, not every image in the
 repo. New uploads for a field land in that same subfolder automatically.
+Filenames are also written to say what they are and which page they
+belong to (`world-cover-miko.svg`, `ai-marketing-hero.svg`, etc.) rather
+than generic names like "hero.svg" repeated on every page — that matters
+because this panel's own "All Assets" quick-browse view (the picture icon
+in the top-left, separate from a field's own picker) is a flat list with
+no folder grouping, so distinct names are what keep it readable there.
+The files themselves are correctly organized into their page's folder on
+disk either way; this is about the CMS's own flat library view, not the
+repo structure.
 
 Left as plain HTML, not made CMS-editable: the About page's banner (see
-above), and the small illustrations inside Case Studies, AI Marketing and
-The World pages (the character portraits, episode thumbnails) — those are
-still code, not files, same reasoning as before. The home page's 3D scene
-uses its image as a texture wrapped around a model — a replacement with
-different proportions would likely look stretched or broken rather than
-just appear as a picture, so that one's left alone for now. All of these
-can be revisited as a design decision later; they're just not simple
-image-swap candidates today.
+above). The home page's 3D scene uses its image as a texture wrapped
+around a model — a replacement with different proportions would likely
+look stretched or broken rather than just appear as a picture, so that
+one's left alone for now. Both can be revisited as a design decision
+later; they're just not simple image-swap candidates today.
 
 Left out on purpose, everywhere: navigation labels, button labels, ARIA
 labels, footer legal text, status/evidence chips, icon markup and anything
