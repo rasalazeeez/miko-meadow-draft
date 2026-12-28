@@ -19,5 +19,6 @@
   "aiCard2Body": "Moved the human sign-off from pressing publish to uploading the finished render — nothing lost: every release is still logged, and any scheduled post can be pulled.",
   "aiCard3Title": "An AI brief is only as good as its sources",
   "aiCard3Meta": "Retraction, December 2026",
-  "aiCard3Body": "Tracing every figure to its source caught the brief publicly retracting its own lead argument — an 83.8K-subscriber claim that was never confirmed."
+  "aiCard3Body": "Tracing every figure to its source caught the brief publicly retracting its own lead argument — an 83.8K-subscriber claim that was never confirmed.",
+  "aiHeroBanner": "assets/ai-marketing/hero.svg"
 }

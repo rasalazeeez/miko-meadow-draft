@@ -7,7 +7,7 @@ pages, 284 text fields in total, one collection per page in
 pages, Meadow Room, all three Field Notes, The World, and the home page
 (currently paused — see the note at the end).
 
-Fourteen images are editable in total, organized into subfolders under
+Twenty images are editable in total, organized into subfolders under
 `assets/` so each field's picker only shows the pictures relevant to it:
 
 - **Whole site** (`assets/shared/`) — the social share image (shown when a
@@ -15,8 +15,12 @@ Fourteen images are editable in total, organized into subfolders under
   eleven-piece footer character rig described below.
 - **About page** (`assets/shared/`) — the hero portrait, the Miko figure
   painted into the About page's mountain-scene artwork.
-- **Meadow Room page** (`assets/meadow-room/`) — the video poster, the
-  still shown before the "system decides" video plays.
+- **AI Marketing, Case Studies, both Case Study pages, Meadow Room, and
+  The World** — each page's own banner image, the full painted scene
+  shown at the top (each in its own `assets/<page>/` subfolder, e.g.
+  `assets/world/`, `assets/ai-marketing/`).
+- **Meadow Room page** (`assets/meadow-room/`) — also the video poster,
+  the still shown before the "system decides" video plays.
 
 **The footer figure (eleven fields, under "Whole site"):** the small
 character that runs across the footer on every page is built from eleven
@@ -29,18 +33,29 @@ misalign the figure rather than just change how it looks. Replace all
 eleven with a new matched set, or leave them as they are — not a mix of
 old and new pieces.
 
-Each image field's picker is scoped to its own subfolder (`assets/shared`,
-`assets/footer`, or `assets/meadow-room`), so opening a field only shows
-the pictures relevant to it, not every image in the repo. New uploads for
-a field land in that same subfolder automatically.
+**The page banners:** these used to be hand-painted directly in each
+page's code (gradients and shapes with no underlying file), which is why
+they weren't editable before. Each one has now been saved out as its own
+image file, so the banner on AI Marketing, Case Studies, Case Study 1,
+Case Study 2, Meadow Room, and The World can each be replaced from this
+panel like any other picture. The About page's banner is the one
+exception, left as-is for now, because its hero scene has the portrait
+image embedded inside it as a separate moving piece — flattening it into
+one picture would mean losing the ability to swap the portrait on its own.
 
-Left as plain HTML, not made CMS-editable: the painted backdrop art behind
-each page's heading is code, not a file, so there's nothing to upload in
-its place. The home page's 3D scene uses its image as a texture wrapped
-around a model — a replacement with different proportions would likely
-look stretched or broken rather than just appear as a picture, so that
-one's left alone for now. Both can be revisited as a design decision
-later; they're just not simple image-swap candidates today.
+Each image field's picker is scoped to its own subfolder, so opening a
+field only shows the pictures relevant to it, not every image in the
+repo. New uploads for a field land in that same subfolder automatically.
+
+Left as plain HTML, not made CMS-editable: the About page's banner (see
+above), and the small illustrations inside Case Studies, AI Marketing and
+The World pages (the character portraits, episode thumbnails) — those are
+still code, not files, same reasoning as before. The home page's 3D scene
+uses its image as a texture wrapped around a model — a replacement with
+different proportions would likely look stretched or broken rather than
+just appear as a picture, so that one's left alone for now. All of these
+can be revisited as a design decision later; they're just not simple
+image-swap candidates today.
 
 Left out on purpose, everywhere: navigation labels, button labels, ARIA
 labels, footer legal text, status/evidence chips, icon markup and anything
