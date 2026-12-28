@@ -1134,6 +1134,8 @@ collections:
     folder: "content/case-studies"
     create: true
     delete: true
+    extension: "json"
+    format: "json"
     slug: "{{fields.urlSlug}}"
     identifier_field: "pageTitle"
     summary: "{{pageTitle}} → /{{urlSlug}}.html"
