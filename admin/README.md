@@ -7,32 +7,40 @@ pages, 284 text fields in total, one collection per page in
 pages, Meadow Room, all three Field Notes, The World, and the home page
 (currently paused — see the note at the end).
 
-Three images are also editable, under "Whole site", "About page" and
-"Meadow Room page" respectively:
-- **Social share image** — the picture shown when a link to the site is
-  posted on LinkedIn, Twitter/X, etc. One field, used on every page.
-- **About hero portrait** — the Miko figure painted into the About page's
-  mountain-scene artwork.
-- **Video poster** — the still shown before the "system decides" video on
-  Meadow Room plays.
+Fourteen images are editable in total, organized into subfolders under
+`assets/` so each field's picker only shows the pictures relevant to it:
 
-All three images live in an `assets/` folder in the repo, and the CMS's
-image picker browses that same folder — so opening any image field shows
-you the picture currently in use (to confirm it, or pick something else
-already there) alongside the option to upload a new file. New uploads
-also land in `assets/`, so it stays the one place to look.
+- **Whole site** (`assets/shared/`) — the social share image (shown when a
+  link to the site is posted on LinkedIn, Twitter/X, etc.), plus the
+  eleven-piece footer character rig described below.
+- **About page** (`assets/shared/`) — the hero portrait, the Miko figure
+  painted into the About page's mountain-scene artwork.
+- **Meadow Room page** (`assets/meadow-room/`) — the video poster, the
+  still shown before the "system decides" video plays.
 
-Not made editable, on purpose: the small figure that runs across the
-footer on every page is built from eleven separate, precisely-positioned
-image pieces (a character rig), not one picture — swapping any single
-piece would misalign the animation rather than just change an image. The
-painted backdrop art behind each page's heading is code, not a file, so
-there's nothing to upload in its place. And the home page's 3D scene uses
-its image as a texture wrapped around a model — a replacement with
-different proportions would likely look stretched or broken rather than
-just appear as a picture, so that one's left alone for now. Any of these
-can be revisited as a design decision later; they're just not simple
-image-swap candidates today.
+**The footer figure (eleven fields, under "Whole site"):** the small
+character that runs across the footer on every page is built from eleven
+separate, precisely-positioned image pieces — a matched rig, not one
+picture. All eleven are editable here, each labeled "N of 11" and scoped
+to its own `assets/footer/` subfolder so the picker only shows footer
+pieces. They're meant to be replaced together, as a set: swapping one
+piece on its own, at different proportions or a different pose, will
+misalign the figure rather than just change how it looks. Replace all
+eleven with a new matched set, or leave them as they are — not a mix of
+old and new pieces.
+
+Each image field's picker is scoped to its own subfolder (`assets/shared`,
+`assets/footer`, or `assets/meadow-room`), so opening a field only shows
+the pictures relevant to it, not every image in the repo. New uploads for
+a field land in that same subfolder automatically.
+
+Left as plain HTML, not made CMS-editable: the painted backdrop art behind
+each page's heading is code, not a file, so there's nothing to upload in
+its place. The home page's 3D scene uses its image as a texture wrapped
+around a model — a replacement with different proportions would likely
+look stretched or broken rather than just appear as a picture, so that
+one's left alone for now. Both can be revisited as a design decision
+later; they're just not simple image-swap candidates today.
 
 Left out on purpose, everywhere: navigation labels, button labels, ARIA
 labels, footer legal text, status/evidence chips, icon markup and anything

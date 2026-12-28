@@ -1,3 +1,14 @@
 {
-  "share_image": "assets/miko.webp"
+  "share_image": "assets/shared/miko.webp",
+  "footerRigTorso": "assets/footer/miko-footer-rig-torso.webp",
+  "footerRigPelvis": "assets/footer/miko-footer-rig-pelvis.webp",
+  "footerRigCapHB": "assets/footer/miko-footer-rig-cap-hb.webp",
+  "footerRigLegBack": "assets/footer/miko-footer-rig-leg-back.webp",
+  "footerRigCapHF": "assets/footer/miko-footer-rig-cap-hf.webp",
+  "footerRigLegFront": "assets/footer/miko-footer-rig-leg-front.webp",
+  "footerRigCapSB": "assets/footer/miko-footer-rig-cap-sb.webp",
+  "footerRigArmBack": "assets/footer/miko-footer-rig-arm-back.webp",
+  "footerRigCapSF": "assets/footer/miko-footer-rig-cap-sf.webp",
+  "footerRigArmFront": "assets/footer/miko-footer-rig-arm-front.webp",
+  "footerRigPoint": "assets/footer/miko-footer-point.webp"
 }
